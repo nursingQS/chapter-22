@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 22: Nursing Interventions & Skills</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #f1f8e9;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #ff9800;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #388e3c, #2e7d32);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 L70,30 L70,70 L30,70 Z" fill="white" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="white"/><path d="M40,40 L60,40 L60,60 L40,60 Z" fill="none" stroke="white" stroke-width="3"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #e8f5e9;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            color: #c8e6c9;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #1b5e20;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #ff9800, #f57c00);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #2e7d32, #1b5e20);
+            border-bottom: 1px solid #ff9800;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #ff9800;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1b5e20;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 152, 0, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border-color: #1b5e20;
+            box-shadow: 0 6px 12px rgba(255, 152, 0, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f1f8e9;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #ff9800;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #388e3c, #ff9800);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(56, 142, 60, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #263238;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #d32f2f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(211, 47, 47, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #c5e1a5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #f1f8e9;
+            border-color: #ffb74d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 183, 77, 0.2);
+        }
+        
+        .option-letter {
+            background: #dcedc8;
+            color: #388e3c;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #aed581;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #388e3c;
+            color: #1b5e20;
+        }
+        
+        .option.correct .option-letter {
+            background: #388e3c;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #ffcdd2;
+            border-color: #d32f2f;
+            color: #b71c1c;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #d32f2f;
+            color: white;
+            border-color: #d32f2f;
+        }
+        
+        .option.selected {
+            background: #dcedc8;
+            border-color: #ff9800;
+            color: #388e3c;
+        }
+        
+        .option.selected .option-letter {
+            background: #ff9800;
+            color: white;
+            border-color: #388e3c;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #c8e6c9;
+            border: 3px solid #388e3c;
+            color: #1b5e20;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #ffcdd2;
+            border: 3px solid #d32f2f;
+            color: #b71c1c;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #dcedc8;
+            border-top: 2px solid #aed581;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #1b5e20;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #ff9800;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #388e3c, #ff9800);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(56, 142, 60, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #2e7d32, #388e3c);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(46, 125, 50, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffb300, #ff8f00);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 179, 0, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(211, 47, 47, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 3px solid #ffb300;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 179, 0, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #ff8f00;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(211, 47, 47, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #d32f2f;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #fff3cd;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #ffeaa7;
+            flex-shrink: 0;
+        }
+        
+        .matching-container {
+            background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #c5e1a5;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .matching-question {
+            font-size: 0.85rem;
+            color: #263238;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #c5e1a5;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-height: 3em;
+            flex-shrink: 0;
+        }
+        
+        .matching-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .matching-option {
+            padding: 8px;
+            border: 2px dashed #ffb74d;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #ff9800;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .matching-option:hover {
+            background: #f1f8e9;
+            border-style: solid;
+            border-color: #ff9800;
+        }
+        
+        .matching-option.correct {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            border-color: #388e3c;
+            border-style: solid;
+            color: #1b5e20;
+        }
+        
+        .matching-option.incorrect {
+            background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+            border-color: #d32f2f;
+            border-style: solid;
+            color: #b71c1c;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .matching-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .matching-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .matching-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Chapter 22: Pediatric Nursing Interventions and Skills</h1>
+            <div class="subtitle">Clinical Skills & Procedures Theme - Green/Orange Color Scheme</div>
+            <div class="stats">
+                <div class="stat">📚 43 Questions</div>
+                <div class="stat">🎯 Immediate Feedback</div>
+                <div class="stat">✅ Green/Red System</div>
+                <div class="stat">🔄 Multiple Question Types</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (43)</button>
+            <button class="section-btn" onclick="setSection('multiple-response')">Multiple Response (10)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (53)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/43</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 22 Data - Pediatric Nursing Interventions and Skills
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "A 16-year-old girl comes to the pediatric clinic for information on birth control. The nurse knows that before this young woman can be examined, consent must be obtained from which source?",
+                    options: ["Herself", "Her mother", "Court order", "Legal guardian"],
+                    correct: 0,
+                    rationale: "Contraceptive advice is one of the conditions that is considered medically emancipated. The adolescent is able to provide her own informed consent."
+                },
+                {
+                    question: "The nurse needs to take the blood pressure of a preschool boy for the first time. What action would be best in gaining his cooperation?",
+                    options: [
+                        "Tell him that this procedure will help him get well faster.",
+                        "Take his blood pressure when a parent is there to comfort him.",
+                        "Explain to him how the blood flows through the arm and why the blood pressure is important.",
+                        "Permit him to handle the equipment and see the cuff inflate and deflate before putting the cuff in place."
+                    ],
+                    correct: 3,
+                    rationale: "A preschooler is at the stage of preoperational thought. The nurse needs to explain the procedure in simple terms and allow the child to see how the equipment works. This will help allay fears of bodily harm."
+                },
+                {
+                    question: "A 4-year-old girl is admitted to outpatient surgery for removal of a cyst on her back. Her mother puts the hospital gown on her, but the child is crying because she wants to leave on her underpants. What is the most appropriate nursing action at this time?",
+                    options: [
+                        "Allow her to wear her underpants.",
+                        "Discuss with her mother why this is important to the child.",
+                        "Ask her mother to explain to her why she cannot wear them.",
+                        "Explain in a kind, matter-of-fact manner that this is hospital policy."
+                    ],
+                    correct: 0,
+                    rationale: "It is appropriate for the child to leave her underpants on. If necessary, the underpants can be removed after she has received the initial medications for anesthesia. This allows her some measure of control in this procedure."
+                },
+                {
+                    question: "Using knowledge of child development, what approach is best when preparing a toddler for a procedure?",
+                    options: [
+                        "Avoid asking the child to make choices.",
+                        "Plan for a teaching session to last about 20 minutes.",
+                        "Demonstrate on a doll how the procedure will be done.",
+                        "Show the necessary equipment without allowing child to handle it."
+                    ],
+                    correct: 2,
+                    rationale: "Prepare toddlers for procedures by using play. Demonstrate on a doll but avoid the child's favorite doll because the toddler may think the doll is really feeling the procedure."
+                },
+                {
+                    question: "The nurse is preparing a 9-year-old boy before obtaining a blood specimen by venipuncture. The child tells the nurse he does not want to lose his blood. What approach is best by the nurse?",
+                    options: [
+                        "Explain that it will not be painful.",
+                        "Suggest to him that he not worry about losing just a little bit of blood.",
+                        "Discuss with him how his body is always in the process of making blood.",
+                        "Tell the child that he will not even need a Band-Aid afterward because it is a simple procedure."
+                    ],
+                    correct: 2,
+                    rationale: "School-age children can understand that blood can be replaced. Explain the procedure to him using correct scientific and medical terminology."
+                },
+                {
+                    question: "A bone marrow biopsy will be performed on a 7-year-old girl. She wants her mother to hold her during the procedure. How should the nurse respond?",
+                    options: [
+                        "Holding your child is unsafe.",
+                        "Holding may help your child relax.",
+                        "Hospital policy prohibits this interaction.",
+                        "Holding your child is unnecessary given the child's age."
+                    ],
+                    correct: 1,
+                    rationale: "The mother's preference for assisting, observing, or waiting outside the room should be assessed, as well as the child's preference for parental presence. The child's choice should be respected."
+                },
+                {
+                    question: "A 6-year-old child needs to drink 1 L of GoLYTELY in preparation for a computed tomography scan of the abdomen. To encourage the child to drink, what should the nurse do?",
+                    options: [
+                        "Give him a large cup with ice so it tastes better.",
+                        "Restrict him to his room until he drinks the GoLYTELY.",
+                        "Use little cups and make a game to reward him for each cup he drinks.",
+                        "Tell him that if he does not finish drinking by a set time, the practitioner will be angry."
+                    ],
+                    correct: 2,
+                    rationale: "One liter of GoLYTELY is difficult for many children to drink. By using small cups, the child will find the amount less overwhelming. Then a game can be made in which some type of reward is given for each cup."
+                },
+                {
+                    question: "A toddler is being sent to the operating room for surgery at 9 AM. As the nurse prepares the child, what is the priority intervention?",
+                    options: [
+                        "Administering preoperative antibiotic",
+                        "Verifying that the child and procedure are correct",
+                        "Ensuring that the toddler has been NPO since midnight",
+                        "Informing the parents where they can wait during the procedure"
+                    ],
+                    correct: 1,
+                    rationale: "The most important intervention is to ensure that the correct child is going to the operating room for the identified procedure. It is the nurse's responsibility to verify identification of the child and what procedure is to be done."
+                },
+                {
+                    question: "A 5-year-old child returns from the pediatric intensive care unit after abdominal surgery. The orders state to monitor vital signs every 2 hours. On assessment, the nurse observes that the child's heart rate is 20 beats/min less than it was preoperatively. What should be the nurse's next action?",
+                    options: [
+                        "Follow the orders and check in 2 hours.",
+                        "Ask the parents if this is the child's usual heart rate.",
+                        "Recheck the pulse and blood pressure in 15 minutes.",
+                        "Notify the surgeon that the child is probably going into shock."
+                    ],
+                    correct: 2,
+                    rationale: "In a 5-year-old child, this is a significant change in vital signs. The nurse should assess the child to see if his condition mirrors a drop in heart rate. The assessment and vital signs should be redone in 15 minutes to determine whether the child's condition is stable."
+                },
+                {
+                    question: "A 10-year-old child requires daily medications for a chronic illness. Her mother tells the nurse that the child continually forgets to take the medicine unless reminded. What nursing action is most appropriate to promote adherence to the medication regimen?",
+                    options: [
+                        "Establish a contract with her, including rewards.",
+                        "Suggest time-outs when she forgets her medicine.",
+                        "Discuss with her mother the damaging effects of her rescuing the child.",
+                        "Ask the child to bring her medicine containers to each appointment so they can be counted."
+                    ],
+                    correct: 0,
+                    rationale: "Many factors can contribute to the child's not taking the medication. The nurse should resolve those issues such as unpleasant side effects, difficulty taking medicine, and time constraints before school. If these factors do not contribute to the issue, then behavioral contracting is usually an effective method to shape behaviors in children."
+                },
+                {
+                    question: "A 7-year-old is identified as being at risk for skin breakdown. What intervention should the nursing care plan include?",
+                    options: [
+                        "Massaging reddened bony prominences",
+                        "Teaching the parents to turn the child every 4 hours",
+                        "Ensuring that nutritional intake meets requirements",
+                        "Minimizing use of extra linens, which can irritate the child's skin"
+                    ],
+                    correct: 2,
+                    rationale: "Children who are hospitalized and NPO for several days are at risk for nutritional deficiencies and skin breakdown. If NPO status is prolonged, parenteral nutrition should be considered."
+                },
+                {
+                    question: "A 6-year-old boy is hospitalized for intravenous antibiotic therapy. He eats very little on his regular diet trays. He tells the nurse that all he wants to eat is pizza, tacos, and ice cream. What nursing action is the most appropriate?",
+                    options: [
+                        "Request these favorite foods for him.",
+                        "Identify healthier food choices that he likes.",
+                        "Explain that he needs fruits and vegetables.",
+                        "Reward him with ice cream at the end of every meal that he eats."
+                    ],
+                    correct: 0,
+                    rationale: "Loss of appetite is a symptom common to most childhood illnesses. To encourage adequate nutrition, the nurse should request favorite foods for the child. The foods he likes provide nutrition and can be supplemented with additional fruits and vegetables."
+                },
+                {
+                    question: "A 14-year-old adolescent is hospitalized with cystic fibrosis. What nursing note entry represents best documentation of his breakfast meal?",
+                    options: [
+                        "Tolerated breakfast well",
+                        "Finished all of breakfast ordered",
+                        "One pancake, eggs, and 240 ml OJ",
+                        "No documentation is needed for this age child."
+                    ],
+                    correct: 2,
+                    rationale: "Specific information is necessary for hospitalized children. It is essential to be able to identify caloric intake and eating patterns for assessment and intervention purposes."
+                },
+                {
+                    question: "A child, age 7 years, has a fever associated with a viral illness. She is being cared for at home. What is the principal reason for treating fever in this child?",
+                    options: [
+                        "Relief of discomfort",
+                        "Reassurance that illness is temporary",
+                        "Prevention of secondary bacterial infection",
+                        "Avoidance of life-threatening complications"
+                    ],
+                    correct: 0,
+                    rationale: "The principal reason for treating fever is the relief of discomfort. Relief measures include pharmacologic and environmental intervention."
+                },
+                {
+                    question: "A critically ill child has hyperthermia. The parents ask the nurse to give an antipyretic such as acetaminophen. How should the nurse respond to the parents?",
+                    options: [
+                        "Febrile seizures can result.",
+                        "Antipyretics may cause malignant hyperthermia.",
+                        "Antipyretics are of no value in treating hyperthermia.",
+                        "Liver damage may occur in critically ill children."
+                    ],
+                    correct: 2,
+                    rationale: "Unlike with fever, antipyretics are of no value in hyperthermia because the set point is already normal. Cooling measures are used instead."
+                },
+                {
+                    question: "The nurse gives an injection in a patient's room. How should the nurse dispose of the needle?",
+                    options: [
+                        "Remove the needle from the syringe and dispose of it in a proper container.",
+                        "Dispose of the syringe and needle in a rigid, puncture-resistant container in the patient's room.",
+                        "Close the safety cover on the needle and return it to the medication preparation area for proper disposal.",
+                        "Place the syringe and needle in a rigid, puncture-resistant container in an area outside of the patient's room."
+                    ],
+                    correct: 1,
+                    rationale: "All needles (uncapped and unbroken) are disposed of in a rigid, puncture-resistant, tamper-proof container located near the site of use. Consequently, these containers should be installed in the patient's room."
+                },
+                {
+                    question: "A child who has cystic fibrosis is admitted to the pediatric unit with methicillin-resistant Staphylococcus aureus (MRSA) infection. The nurse recognizes that in addition to a private room, the child is placed on what precautions?",
+                    options: ["Droplet", "Contact", "Airborne", "Standard"],
+                    correct: 1,
+                    rationale: "MRSA is an increasingly significant source of hospital-acquired infections. This organism meets the criteria of being epidemiologically important and can be transmitted by direct contact."
+                },
+                {
+                    question: "An 11-month-old hospitalized boy is restrained because he is receiving intravenous (IV) fluids. His grandmother has come to stay with him for the afternoon and asks the nurse if the restraints can be removed. What nurse's response is best?",
+                    options: [
+                        "Restraints need to be kept on all the time.",
+                        "That is fine as long as you are with him.",
+                        "That is fine if we have his parent's consent.",
+                        "The restraints can be off only when the nursing staff is present."
+                    ],
+                    correct: 1,
+                    rationale: "The restraints are necessary to protect the IV site. If the child has appropriate supervision, restraints are not necessary. The nurse should remove the restraints whenever possible."
+                },
+                {
+                    question: "A nurse must do a venipuncture on a 6-year-old child. What consideration is important in providing atraumatic care?",
+                    options: [
+                        "Use an 18-gauge needle if possible.",
+                        "Show the child the equipment to be used before the procedure.",
+                        "If not successful after four attempts, have another nurse try.",
+                        "Restrain the child completely."
+                    ],
+                    correct: 1,
+                    rationale: "To provide atraumatic care the child should be able to see the equipment to be used before the procedure begins. Use the smallest gauge needle that permits free flow of blood."
+                },
+                {
+                    question: "A 2-year-old child is being admitted to the hospital for possible bacterial meningitis. When preparing for a lumbar puncture, what should the nurse do?",
+                    options: [
+                        "Set up a tray with equipment the same size as for adults.",
+                        "Apply EMLA to the puncture site 15 minutes before the procedure.",
+                        "Prepare the child for conscious sedation being used for the procedure.",
+                        "Reassure the parents that the test is simple, painless, and risk free."
+                    ],
+                    correct: 2,
+                    rationale: "Because of the urgency of the child's condition, conscious sedation should be used for the procedure. Pediatric spinal trays have smaller needles than do adult trays."
+                },
+                {
+                    question: "Frequent urine tests for specific gravity are required on a 6-month-old infant. What method is the most appropriate way to collect small amounts of urine for these tests?",
+                    options: [
+                        "Apply a urine collection bag to the perineal area.",
+                        "Tape a small medicine cup inside of the diaper.",
+                        "Aspirate urine from cotton balls inside the diaper with a syringe without a needle.",
+                        "Use a syringe without a needle to aspirate urine from a superabsorbent disposable diaper."
+                    ],
+                    correct: 2,
+                    rationale: "To obtain small amounts of urine, use a syringe without a needle to aspirate urine directly from the diaper. Diapers with superabsorbent gels absorb the urine; if these are used, place a small gauze dressing or cotton balls inside the diaper to collect the urine and aspirate the urine with a syringe."
+                },
+                {
+                    question: "A child has a central venous access device for intravenous (IV) fluid administration. A blood sample is needed for a complete blood count, hemogram, and electrolytes. What is the appropriate procedure to implement for this blood sample?",
+                    options: [
+                        "Perform a new venipuncture to obtain the blood sample.",
+                        "Interrupt the IV fluid and withdraw the blood sample needed.",
+                        "Withdraw a blood sample equal to the amount of fluid in the device, discard, and then withdraw the sample needed.",
+                        "Flush the line and central venous device with saline and then aspirate the required amount of blood for the sample."
+                    ],
+                    correct: 2,
+                    rationale: "The blood specimen obtained must reflect the appropriate hemodilution of the blood and electrolyte concentration. The nurse needs to withdraw the amount of fluid that is in the device and discard it. The next sample will come from the child's circulating blood."
+                },
+                {
+                    question: "The nurse has just collected blood by venipuncture in the antecubital fossa. What should the nurse do next?",
+                    options: [
+                        "Keep the child's arm extended while applying a Band-Aid to the site.",
+                        "Keep the child's arm extended and apply pressure to the site for a few minutes.",
+                        "Apply a Band-Aid to the site and keep the arm flexed for 10 minutes.",
+                        "Apply a gauze pad or cotton ball to the site and keep the arm flexed for several minutes."
+                    ],
+                    correct: 1,
+                    rationale: "Applying pressure to the site of venipuncture stops the bleeding and aids in coagulation. Pressure should be applied before a bandage or gauze pad is applied."
+                },
+                {
+                    question: "An appropriate method for administering oral medications that are bitter to an infant or small child should be to mix them with which?",
+                    options: [
+                        "Bottle of formula or milk",
+                        "Any food the child is going to eat",
+                        "One teaspoon of something sweet-tasting such as jam",
+                        "Carbonated beverage, which is then poured over crushed ice"
+                    ],
+                    correct: 2,
+                    rationale: "Mix the drug with a small amount (about 1 tsp) of sweet-tasting substance. This will make the medication more palatable to the child. The medication should be mixed with only a small amount of food or liquid."
+                },
+                {
+                    question: "The practitioner has ordered a liquid oral antibiotic for a toddler with otitis media. The prescription reads 1 1/2 tsp four times per day. What should the nurse consider in teaching the mother how to give the medicine?",
+                    options: [
+                        "A measuring spoon should be used, and the medication must be given every 6 hours.",
+                        "The mother is not able to handle this regimen. Long-acting intramuscular antibiotics should be administered.",
+                        "A hollow-handled medication spoon is advisable, and the medication should be equally spaced while the child is awake.",
+                        "A household teaspoon should be used and the medicine given when the child wakes up, around lunch time, at dinner time, and before bed."
+                    ],
+                    correct: 2,
+                    rationale: "A hollow-handled medication spoon allows the mother to measure the correct amount of medication. The order is written for four times a day; every 6 hours dosing is not necessary."
+                },
+                {
+                    question: "Guidelines for intramuscular administration of medication in school-age children include what standard?",
+                    options: [
+                        "Inject medication as rapidly as possible.",
+                        "Insert needle quickly, using a dartlike motion.",
+                        "Have the child stand if at all possible and if the child is cooperative.",
+                        "Penetrate the skin immediately after cleansing the site while the skin is moist."
+                    ],
+                    correct: 1,
+                    rationale: "The needle should be inserted quickly in a dartlike motion at a 90-degree angle unless contraindicated. Inject medications slowly. Allow skin preparation to dry completely before the skin is penetrated."
+                },
+                {
+                    question: "What is an advantage of the ventrogluteal muscle as an injection site in young children?",
+                    options: [
+                        "Easily accessible from many directions",
+                        "Free of significant nerves and vascular structures",
+                        "Can be used until child reaches a weight of 9 kg (20 lb)",
+                        "Increased subcutaneous fat, which provides sustained drug absorption"
+                    ],
+                    correct: 1,
+                    rationale: "Being free of significant nerves and vascular structure is one of the advantages of the ventrogluteal site. In addition, it is considered less painful than the vastus lateralis."
+                },
+                {
+                    question: "When teaching a mother how to administer eye drops, where should the nurse tell her to place them?",
+                    options: [
+                        "At the lacrimal duct",
+                        "On the sclera while the child looks to the outside",
+                        "In the conjunctival sac when the lower eyelid is pulled down",
+                        "Carefully under the eyelid while it is gently pulled upward"
+                    ],
+                    correct: 2,
+                    rationale: "The lower eyelid is pulled down, forming a small conjunctival sac. The solution or ointment is applied to this area. The medication should not be administered directly on the eyeball."
+                },
+                {
+                    question: "What is the best method to verify the placement of a nasogastric tube before each use?",
+                    options: [
+                        "Radiologic confirmation",
+                        "Auscultation of injected air",
+                        "Aspiration of stomach contents",
+                        "Verification of tape placement on tube"
+                    ],
+                    correct: 2,
+                    rationale: "Visual inspection and pH check of stomach contents is a reliable method of determining placement before each use. Radiologic examination should be obtained after initial placement but would be too cumbersome to do before each use."
+                },
+                {
+                    question: "Parents are being taught how to feed their infant using a newly placed gastrostomy tube (G-tube). What is essential information for the parents to receive?",
+                    options: [
+                        "Verify placement before each feeding.",
+                        "Use a syringe with a plunger to give the infant bolus feedings.",
+                        "Position the infant on the right side during and after the feeding.",
+                        "Beefy red tissue around the G-tube site must be reported to the practitioner."
+                    ],
+                    correct: 2,
+                    rationale: "Positioning on the right side during and after feedings helps minimize the risk of aspiration. It is not necessary to verify placement before each feeding."
+                },
+                {
+                    question: "What is a priority intervention for an infant with a temporary colostomy for Hirschsprung disease?",
+                    options: [
+                        "Teaching how to irrigate the colostomy",
+                        "Protecting the skin around the colostomy",
+                        "Discussing the implications of a colostomy during puberty",
+                        "Using simple, straightforward language to prepare the child"
+                    ],
+                    correct: 1,
+                    rationale: "Protection of the peristomal skin is a major priority. Well-fitting appliances and skin protectants are used."
+                },
+                {
+                    question: "A 1-month-old infant is admitted to the hospital. The infant's mother is 17 years old and single and lives with her parents. Who signs the informed consent for the 1-month-old infant?",
+                    options: [
+                        "The infant's mother",
+                        "The maternal grandparents of the infant",
+                        "The paternal grandparents of the infant",
+                        "Both the infant's mother and the maternal grandparents"
+                    ],
+                    correct: 0,
+                    rationale: "An emancipated minor is one who is legally under the age of majority but is recognized as having the legal capacity of an adult under circumstances prescribed by state law, such as pregnancy, marriage, high school graduation, independent living, or military service."
+                },
+                {
+                    question: "A preschool child needs a dressing change. To prepare the child, what strategy should the nurse implement?",
+                    options: [
+                        "Explain the procedure using medical terminology.",
+                        "Plan a 30-minute teaching session.",
+                        "Give choices when possible but avoid delay.",
+                        "Allow time after the procedure for questions and discussion."
+                    ],
+                    correct: 2,
+                    rationale: "Involving children helps to gain their cooperation. Permitting choices gives them some measure of control. The other options would not be appropriate for a preschool child."
+                },
+                {
+                    question: "The nurse on a pediatric unit is writing guidelines for age-specific preparation of children for procedures based on developmental characteristics. What guideline is accurate?",
+                    options: [
+                        "Inform toddlers about an upcoming procedure 2 hours before the procedure is to be performed.",
+                        "Inform school-age children about an upcoming procedure immediately before the procedure is scheduled to occur.",
+                        "Discourage parent presence during procedures on infants and toddlers.",
+                        "Use simple diagrams of anatomy and physiology to explain a procedure to a school-age child."
+                    ],
+                    correct: 3,
+                    rationale: "To assist the school-age child in meeting Erickson's developmental stage of industry, using simple diagrams of anatomy and physiology to explain a procedure is the accurate guideline."
+                },
+                {
+                    question: "A laboratory technician is performing a blood draw on a toddler. The toddler is holding still but crying loudly. The nurse should take which action?",
+                    options: [
+                        "Have the lab technician stop the procedure until the child stops crying.",
+                        "Do nothing. It's Okay for a child to cry during a painful procedure.",
+                        "Tell the child to stop crying; it's only a small prick.",
+                        "Tell the child to stop crying because the procedure is almost over."
+                    ],
+                    correct: 1,
+                    rationale: "The child should be allowed to express feelings of anger, anxiety, fear, frustration, or any other emotion. It is natural for children to strike out in frustration or to try to avoid stress-provoking situations."
+                },
+                {
+                    question: "At which age should a nurse keep teaching time short (5 minutes)?",
+                    options: ["Infant", "Toddler", "Preschool", "School age"],
+                    correct: 1,
+                    rationale: "Toddlers have limited time concept, and teaching time should be kept short (5–10 minutes)."
+                },
+                {
+                    question: "The nurse is preparing to give acetaminophen (Tylenol) to a child who has a fever. What nursing action is appropriate?",
+                    options: [
+                        "Retake the temperature in 15 minutes after giving the Tylenol.",
+                        "Place a warm blanket on the child so chilling does not occur.",
+                        "Check to be sure the Tylenol dose does not exceed 15 mg/kg.",
+                        "Use cold compresses instead of Tylenol to control the fever."
+                    ],
+                    correct: 2,
+                    rationale: "Nurses must have an understanding of the safe dosages of medications they administer to children, as well as the expected actions, possible side effects, and signs of toxicity."
+                },
+                {
+                    question: "The nurse is administering an IM injection into a vastus lateralis muscle of a 6-month-old infant. What should the length of the needle and amount to be given be?",
+                    options: [
+                        "5/8 to 1 inch; 0.5 to 1.0 ml",
+                        "1 inch to 1 1/2 inch; 1.0 to 2.0 ml",
+                        "1 inch to 1 1/2 inch; 0.5 to 1.0 ml",
+                        "5/8 to 1 inch; 0.75 to 2 ml"
+                    ],
+                    correct: 0,
+                    rationale: "The length of a needle for an infant should be 5/8 to 1 inch, and the amount of solution should not exceed 1 ml."
+                },
+                {
+                    question: "The nurse needs to start an intravenous (IV) line on an 8-year-old child to begin administering intravenous antibiotics. The child starts to cry and tells the nurse, 'Do it later, okay?' What action should the nurse take?",
+                    options: [
+                        "Postpone starting the IV until the next shift.",
+                        "Start the IV line and then allow for expression of feelings.",
+                        "Change the route of the antibiotics to PO.",
+                        "Postpone starting the IV line until the child is ready."
+                    ],
+                    correct: 1,
+                    rationale: "A school-age child may try to delay the procedure, but it is best to complete the procedure and allow time for the child to express his or her feelings."
+                },
+                {
+                    question: "The nurse is preparing to administer a liquid medication by a nasogastric feeding tube. What is the first thing the nurse should do?",
+                    options: [
+                        "Check placement of the tube.",
+                        "Check the pH of the gastric aspirate.",
+                        "Flush the tube with a small amount of water.",
+                        "Give the medication and then flush with a small amount of water."
+                    ],
+                    correct: 1,
+                    rationale: "The most accurate way to check the position of the nasogastric tube is by checking the pH. Auscultation as a verification tool is reliable only 60% to 80% of the time and should not be used without additional methods."
+                },
+                {
+                    question: "To facilitate the administration of an oral medication to a preschool-age child, what action should the nurse take?",
+                    options: [
+                        "Dilute the medication in a large amount of favorite liquid and allow the child to hold the cup.",
+                        "Set limits about the need to take medication and offer praise immediately after the task is accomplished.",
+                        "Mix the medication in a moderate amount of the child's favorite food.",
+                        "Explain the purpose of the medication and allow the child time to express resistance before giving the medication."
+                    ],
+                    correct: 1,
+                    rationale: "Nurses who approach children with confidence and who convey the impression that they expect to be successful are less likely to encounter difficulty. It is best to approach a child as though cooperation is expected."
+                },
+                {
+                    question: "A 2-year-old child has to receive Rocephin IM injections every 12 hours. What nursing intervention should be implemented for the child?",
+                    options: [
+                        "Hold the child while rocking in a chair after each injection.",
+                        "Prepare the child several hours before the injection is given.",
+                        "Allow the child to watch a younger child receive an injection.",
+                        "Encourage the child to draw a picture of the pain experienced when an injection is given."
+                    ],
+                    correct: 0,
+                    rationale: "After the procedure, the child continues to need reassurance that he or she performed well and is accepted and loved."
+                },
+                {
+                    question: "When checking the intravenous (IV) site on a child, the nurse should take which action?",
+                    options: [
+                        "Look at the site.",
+                        "Ask the child if the site hurts.",
+                        "Look at the site while palpating the area.",
+                        "Take all the tape off, assess the site, and redress."
+                    ],
+                    correct: 2,
+                    rationale: "To appropriately check the intravenous (IV) site, the nurse should look at the site and palpate the area."
+                }
+            ],
+            
+            'multiple-response': [
+                {
+                    question: "The nurse is caring for a 12-year-old child who is on fall precautions secondary to seizures. What interventions should be included in the child's care plan? (Select all that apply.)",
+                    options: [
+                        "Place a call light and desired items within reach.",
+                        "Keep the bed in the highest position with the two side rails up.",
+                        "Turn off the lights and television at night.",
+                        "Keep personal belongings and clutter contained in one area of the floor.",
+                        "Have the child wear an appropriate-size gown and nonskid footwear."
+                    ],
+                    correct: [0, 4],
+                    rationale: "Prevention of falls requires alterations in the environment, including keeping call light and desired items within reach and having the child wear appropriate-size gowns and nonskid footwear."
+                },
+                {
+                    question: "What methods should the nurse use to measure compliance to a treatment plan? (Select all that apply.)",
+                    options: [
+                        "Pill counts",
+                        "Chemical assays",
+                        "Direct observation",
+                        "Third-party reporting",
+                        "Monitoring therapeutic response"
+                    ],
+                    correct: [0, 1, 2, 4],
+                    rationale: "Assessment of compliance must include direct measurement techniques. Pill counts, chemical assays, direct observation, and monitoring therapeutic response are direct measurement techniques."
+                },
+                {
+                    question: "What interventions should the nurse implement to prevent a pressure ulcer in a critically ill child? (Select all that apply.)",
+                    options: [
+                        "Nutrition consults",
+                        "Using skin moisturizers",
+                        "Turning the child every 2 hours",
+                        "Using plastic disposable underpads",
+                        "Using draw sheets to minimize shear"
+                    ],
+                    correct: [0, 1, 2, 4],
+                    rationale: "Interventions found to prevent pressure ulcers in critically ill children include nutrition consults, using skin moisturizers, turning the child every 2 hours, and using draw sheets to minimize shear."
+                },
+                {
+                    question: "The nurse is preparing to obtain a nasal washing from a child. What equipment should the nurse gather for the procedure? (Select all that apply.)",
+                    options: [
+                        "Sterile water",
+                        "A sterile swab",
+                        "Syringe with tubing",
+                        "Sterile normal saline",
+                        "Tracheal suction catheter"
+                    ],
+                    correct: [2, 3],
+                    rationale: "Nasal washings may be obtained to identify viral pathogens and guide therapy in some respiratory conditions. The child is placed supine, and 1 to 3 ml of sterile normal saline is instilled with a sterile syringe into one nostril. The contents are aspirated with a syringe with 5 cm of tubing."
+                },
+                {
+                    question: "The clinic nurse is teaching parents about when to call the office immediately for a child with a fever. What should the nurse include in the teaching session? (Select all that apply.)",
+                    options: [
+                        "The child has a stiff neck.",
+                        "The fever is over 40.6 C (105 F).",
+                        "The child is younger than 2 months.",
+                        "The fever has lasted for more than 3 days.",
+                        "The fever went away for more than 24 hours and then returned."
+                    ],
+                    correct: [0, 1, 2],
+                    rationale: "Parents should call the office immediately if a child has a fever over 40.6 C (105 F), the child is younger than 2 months, or the child has a stiff neck."
+                },
+                {
+                    question: "What strategies should the nurse implement to assist in feeding a sick child? (Select all that apply.)",
+                    options: [
+                        "Serve large portions.",
+                        "Make mealtimes pleasant.",
+                        "Avoid foods that are highly seasoned.",
+                        "Provide finger foods for young children.",
+                        "Ensure a variety of foods, textures, and colors."
+                    ],
+                    correct: [1, 2, 3, 4],
+                    rationale: "To assist in feeding a sick child mealtimes should be pleasant; highly seasoned foods should be avoided; finger foods should be provided for young children; and a variety of foods, textures, and colors should be ensured."
+                },
+                {
+                    question: "What disease processes require contact isolation? (Select all that apply.)",
+                    options: [
+                        "Rotavirus",
+                        "Hepatitis A",
+                        "Streptococcal pharyngitis",
+                        "Mycoplasmal pneumonia",
+                        "Respiratory syncytial virus"
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "In addition to Standard Precautions, use contact precautions for patients known or suspected to have serious illnesses easily transmitted by direct patient contact or by contact with items in the patient's environment."
+                },
+                {
+                    question: "What disease processes require airborne precautions? (Select all that apply.)",
+                    options: [
+                        "Measles",
+                        "Varicella",
+                        "Pertussis",
+                        "Meningitis",
+                        "Tuberculosis"
+                    ],
+                    correct: [0, 1, 4],
+                    rationale: "In addition to Standard Precautions, use airborne precautions for patients known or suspected to have serious illnesses transmitted by airborne droplet nuclei."
+                },
+                {
+                    question: "What are the advantages of an implanted port (Port-a-Cath)? (Select all that apply.)",
+                    options: [
+                        "Reduced risk of infection",
+                        "Reduced cost for the family",
+                        "Placed completely under the skin",
+                        "Easy to use for self-administered infusions",
+                        "Removal does not require a surgical procedure"
+                    ],
+                    correct: [0, 1, 2],
+                    rationale: "The advantages of an implanted port include reduced risk of infection, reduced cost for the family, and placed completely under the skin."
+                },
+                {
+                    question: "What play activities should the nurse implement to encourage fluid intake for a child? (Select all that apply.)",
+                    options: [
+                        "Have a tea party.",
+                        "Use a crazy straw.",
+                        "Cut gelatin into fun shapes.",
+                        "Place liquid in large Styrofoam cups.",
+                        "Make ice pops using the child's favorite juice."
+                    ],
+                    correct: [0, 1, 2, 4],
+                    rationale: "Play activities to encourage fluid intake for a child include tea parties, crazy straws, cutting gelatin into fun shapes, and making ice pops using the child's favorite juice."
+                }
+            ],
+            
+            'all': []
+        };
+
+        // Combine all questions for the 'all' section
+        sections['all'] = [
+            ...sections['multiple-choice'].map(q => ({...q, section: 'multiple-choice'})),
+            ...sections['multiple-response'].map(q => ({...q, section: 'multiple-response'}))
+        ];
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+            'all': Array(sections['all'].length).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMultipleResponseQuestion() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'multiple-response' || Array.isArray(questionData?.correct);
+            }
+            return currentSection === 'multiple-response';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                return sections['all'][currentQuestion] || null;
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMultipleResponse = isMultipleResponseQuestion();
+            
+            // Update UI elements visibility
+            document.getElementById('multipleSelectIndicator').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = isMultipleResponse ? 'flex' : 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions = getTotalQuestions();
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            document.getElementById('question').textContent = questionData.question;
+            loadOptions(questionData);
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMultipleResponse) {
+                    selectedOptions = storedAnswer.selected || [];
+                    isSubmitted = storedAnswer.submitted || false;
+                    
+                    if (isSubmitted) {
+                        showFeedbackForMultipleResponse(questionData);
+                        document.getElementById('nextBtn').disabled = false;
+                        document.getElementById('submitBtn').disabled = true;
+                    } else {
+                        highlightSelectedOptionsForMultipleResponse();
+                        document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+                        document.getElementById('nextBtn').disabled = false;
+                        if (selectedOptions.length > 0) {
+                            document.getElementById('cancelBtn').classList.add('show');
+                        }
+                    }
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                if (isMultipleResponse) {
+                    document.getElementById('submitBtn').disabled = true;
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index, questionData);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                handleMultipleResponseSelect(index, questionData);
+            } else {
+                handleSingleSelect(index, questionData);
+            }
+        }
+
+        function handleSingleSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleMultipleResponseSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            if (isSubmitted) return;
+            
+            const optionIndex = selectedOptions.indexOf(index);
+            if (optionIndex === -1) {
+                selectedOptions.push(index);
+            } else {
+                selectedOptions.splice(optionIndex, 1);
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // Save the selection
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].selected = selectedOptions;
+            answers[currentSection][currentQuestion].submitted = false;
+            
+            document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.toggle('show', selectedOptions.length > 0);
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptionsForMultipleResponse() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOptions.length === 0) return;
+            
+            isSubmitted = true;
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].submitted = true;
+            
+            const questionData = getCurrentQuestionData();
+            showFeedbackForMultipleResponse(questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('cancelBtn').classList.remove('show');
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultipleResponse(questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const allCorrectSelected = questionData.correct.every(c => selectedOptions.includes(c));
+            const noIncorrectSelected = selectedOptions.every(s => questionData.correct.includes(s));
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (questionData.correct.includes(i)) {
+                    option.classList.add('correct');
+                }
+                if (selectedOptions.includes(i) && !questionData.correct.includes(i)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Perfect! All correct selected.';
+            } else if (allCorrectSelected && !noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Almost! All correct + some incorrect.';
+            } else if (!allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Partially correct! Some correct, missed others.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = 'Incorrect. Missed correct & selected incorrect.';
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                selectedOptions = [];
+                isSubmitted = false;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                if (answers[currentSection][currentQuestion]) {
+                    answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+                }
+                
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null && answer !== undefined) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (Array.isArray(questionData?.correct)) {
+                                if (answer.submitted && Array.isArray(answer.selected)) {
+                                    const allCorrect = questionData.correct.every(c => answer.selected.includes(c));
+                                    const noIncorrect = answer.selected.every(s => questionData.correct.includes(s));
+                                    if (allCorrect && noIncorrect) correctCount++;
+                                }
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+                    'all': Array(sections['all'].length).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMultipleResponseQuestion()) {
+                    selectedOptions = storedAnswer?.selected || [];
+                    isSubmitted = storedAnswer?.submitted || false;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['all'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                return sections['all'][index];
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '5') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                selectOption(index, questionData);
+            } else if (event.key >= 'a' && event.key <= 'e') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                selectOption(index, questionData);
+            } else if (event.key === 'Enter' && isMultipleResponseQuestion()) {
+                if (selectedOptions.length > 0 && !isSubmitted) {
+                    submitAnswer();
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled && !isMultipleResponseQuestion()) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
